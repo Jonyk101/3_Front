@@ -40,7 +40,7 @@ const test3 = function(name) {
     console.log("매개변수 name : ", name);
 
     console.log("arguments : ", arguments);
-}
+};
 
 // 함수 호출
 test3();            // 값을 전달하지 않으면 매개변수가 undefined를 가지게 됨.
@@ -65,8 +65,47 @@ test4();
 //              중괄호({})와 return 구문을 생략할 수 있음
 const add = (a, b) => {
     return a + b;
-}
+};
 console.log( add(10, 20) );     // 30
 
 const add2 = (a, b) => a + b;
 console.log( add2(10, 20) );    // 30
+
+// const test5 = (num) => {
+const test5 = (...args) => {
+    //console.log( "num: ", num );
+    // console.log(arguments);
+    // Reference Error : 화살표 함수에는 arguments 객체가 없음!
+
+    console.log(args);  // 화살표 함수에는 전개연산자(...)을 사용하여 매개변수 정의!
+}
+
+test5(10, 20, 30);
+// -----------------------------
+// * 함수를 인자로 전달 : 콜백 함수
+function test6(callback) {
+    console.log(" ---- test6 함수 실행 --- ");
+
+    callback();         // 전달받은 함수 실행
+}
+
+
+test6(function() {
+    console.log(" --- 인자로 전달되는 함수 실행 --- ");
+});
+
+// * 함수를 반환값으로 사용 : 고차 함수, 클로저
+function test7(x) {
+    // 외부 함수(test7)의 변수 x를 내부 함수(익명함수)가 기억하고 있는 구조 => 클로저
+    return function(y) {
+        return x * y;
+    };
+
+}
+
+const double = test7(2);       // x 변수에 2가 저장됨
+console.log( double(5) );      // y 변수에 5가 저장됨
+// => 2 * 5 = 10
+
+const triple = test7(3);
+console.log( triple(4) );       // 3 * 4 = 12
